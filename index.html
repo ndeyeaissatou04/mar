@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f0e4">
+<meta name="description" content="Aicha & Omar vous invitent à célébrer leur mariage le samedi 19 Décembre 2026 à Rufisque.">
+<meta property="og:title" content="Aicha & Omar | Notre mariage">
+<meta property="og:description" content="Vous êtes invités à célébrer notre mariage le samedi 19 Décembre 2026.">
+<title>Aicha & Omar | Notre mariage</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f7f0e4;
+  --ivory: #fcf9f3;
+  --cream: #f7f1e6;
+  --beige: #eee5d8;
+  --sand: #dfd1bd;
+  --gold: #b8955f;
+  --gold-light: #e4cd9f;
+  --dark-gold: #85683f;
+  --brown: #4a3e31;
+  --espresso: #2c241b;
+  --rose: #c98f8a;
+  --text: #66594b;
+
+  --gold-gradient: linear-gradient(135deg, #8c6a3b 0%, #d9bd88 30%, #a8824f 55%, #ecd9ab 78%, #8c6a3b 100%);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.locked { overflow: hidden; }
+
+img { display: block; max-width: 100%; }
+button { font: inherit; }
+
+::selection { background: var(--gold-light); color: var(--espresso); }
+
+/* ---------------------------
+   BARRE DE PROGRESSION
+---------------------------- */
+#progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0;
+  background: var(--gold-gradient);
+  z-index: 1500;
+  transition: width .15s linear;
+}
+
+/* ---------------------------
+   COUVERTURE D'OUVERTURE
+---------------------------- */
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--espresso);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 1.6s ease, visibility 1.6s ease;
+}
+
+#cover.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: kenburns 24s ease-in-out infinite alternate;
+  transition: transform 2s var(--ease);
+}
+
+#cover.hidden .cover-image { transform: scale(1.25); }
+
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.09); }
+}
+
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(30,22,14,.18) 0%, rgba(30,22,14,.62) 100%),
+    linear-gradient(to bottom, rgba(30,22,14,.25), rgba(30,22,14,.5));
+}
+
+.cover-frame {
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(228,205,159,.55);
+  pointer-events: none;
+}
+
+.cover-frame::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(228,205,159,.25);
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+  padding: 25px;
+  animation: coverAppear 2.2s var(--ease) both;
+}
+
+.cover-small {
+  font-size: 10px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 26px;
+}
+
+.cover-names {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(60px, 11vw, 118px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 12px;
+  text-shadow: 0 4px 30px rgba(0,0,0,.35);
+}
+
+.cover-names span { color: var(--gold-light); }
+
+.cover-instruction {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 23px;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,.9);
+  margin-bottom: 34px;
+}
+
+.open-button {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border: 1px solid rgba(228,205,159,.9);
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 28px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: .5s var(--ease);
+}
+
+.open-button::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-light);
+  animation: ring 2.6s ease-out infinite;
+}
+
+@keyframes ring {
+  0%   { transform: scale(1);   opacity: .8; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+.open-button:hover {
+  background: var(--gold-light);
+  color: var(--espresso);
+  transform: scale(1.1);
+}
+
+.open-button:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+
+.cover-hint {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-top: 22px;
+  color: rgba(255,255,255,.8);
+}
+
+@keyframes coverAppear {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------------------
+   ELEMENTS GENERAUX
+---------------------------- */
+section {
+  position: relative;
+  padding: 115px 7%;
+}
+
+.section-inner { max-width: 1100px; margin: auto; }
+
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 6px;
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+
+.script {
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  line-height: 1.3;
+  padding: .05em .1em;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--dark-gold);
+}
+
+.script-md { font-size: clamp(46px, 9vw, 64px); margin-bottom: 18px; }
+.script-sm { font-size: clamp(36px, 7vw, 44px); }
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(27px, 5vw, 46px);
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: var(--brown);
+  line-height: 1.3;
+  margin-bottom: 24px;
+}
+
+.section-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  line-height: 1.8;
+  max-width: 650px;
+  margin: auto;
+}
+
+/* séparateur ornemental */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 26px auto;
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 0 1 85px;
+  height: 1px;
+}
+
+.divider::before { background: linear-gradient(to right, transparent, var(--gold)); }
+.divider::after  { background: linear-gradient(to left, transparent, var(--gold)); }
+
+.center { text-align: center; }
+
+/* boutons */
+.btn {
+  display: inline-block;
+  padding: 16px 36px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: 28px;
+  transition: .5s var(--ease);
+}
+
+.btn-solid {
+  background: var(--gold-gradient);
+  background-size: 200% 200%;
+  border: 1px solid transparent;
+  color: #fff;
+  box-shadow: 0 10px 25px -10px rgba(133,104,63,.7);
+}
+
+.btn-solid:hover {
+  background-position: 100% 100%;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px -10px rgba(133,104,63,.8);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--dark-gold);
+}
+
+.btn-outline:hover {
+  background: var(--gold);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+/* cadre ornemental à double bordure */
+.ornate {
+  position: relative;
+  background: rgba(255,255,255,.55);
+  border: 1px solid var(--gold-light);
+  box-shadow: 0 25px 60px -35px rgba(85,72,58,.45);
+}
+
+.ornate::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(184,149,95,.35);
+  pointer-events: none;
+}
+
+/* ---------------------------
+   PREMIERE SECTION
+---------------------------- */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 20px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  z-index: -2;
+  background: url("affiche.jpg") center/cover no-repeat;
+  animation: kenburns 30s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgba(247,240,228,.82), rgba(247,240,228,.93) 65%, var(--bg));
+}
+
+.hero-frame {
+  position: relative;
+  width: min(860px, 100%);
+  padding: 75px 30px;
+  background: rgba(252,249,243,.5);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(184,149,95,.6);
+  outline: 1px solid rgba(184,149,95,.28);
+  outline-offset: 10px;
+}
+
+.corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--gold);
+}
+
+.corner.tl { top: -7px;    left: -7px;  border-right: 0; border-bottom: 0; }
+.corner.tr { top: -7px;    right: -7px; border-left: 0;  border-bottom: 0; }
+.corner.bl { bottom: -7px; left: -7px;  border-right: 0; border-top: 0; }
+.corner.br { bottom: -7px; right: -7px; border-left: 0;  border-top: 0; }
+
+.hero-top {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--dark-gold);
+  margin-bottom: 26px;
+}
+
+.hero-names {
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  font-size: clamp(76px, 15vw, 140px);
+  line-height: 1.12;
+  padding: 0 .1em;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--dark-gold);
+  filter: drop-shadow(0 6px 14px rgba(133,104,63,.18));
+}
+
+.hero-and {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 34px;
+  color: var(--gold);
+  margin: 4px 0;
+}
+
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 27px;
+  color: var(--brown);
+}
+
+.hero-date { margin-top: 8px; color: var(--brown); }
+
+.hero-date .day {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--dark-gold);
+}
+
+.hero-date .full {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(22px, 5vw, 34px);
+  letter-spacing: 4px;
+  margin: 8px 0;
+}
+
+.hero-date .place {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--dark-gold);
+}
+
+.scroll-hint {
+  margin-top: 55px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.scroll-hint .arrow {
+  display: block;
+  margin-top: 10px;
+  font-size: 18px;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(9px); }
+}
+
+/* ---------------------------
+   INVITATION
+---------------------------- */
+.invitation { background: var(--bg); }
+
+.invitation-content {
+  max-width: 760px;
+  margin: auto;
+  text-align: center;
+}
+
+/* ---------------------------
+   COMPTE A REBOURS
+---------------------------- */
+.countdown {
+  background: var(--bg);
+  text-align: center;
+  overflow: hidden;
+}
+
+.countdown::before {
+  content: "19";
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(260px, 50vw, 560px);
+  font-weight: 300;
+  line-height: 1;
+  color: rgba(184,149,95,.11);
+  pointer-events: none;
+  user-select: none;
+}
+
+.countdown .section-inner { position: relative; }
+
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 30px);
+  flex-wrap: wrap;
+  margin-top: 50px;
+}
+
+.timer-item {
+  min-width: 110px;
+  padding: 30px 12px 24px;
+  background: rgba(255,255,255,.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(184,149,95,.55);
+  border-radius: 70px 70px 10px 10px;
+  box-shadow: 0 20px 40px -25px rgba(85,72,58,.6);
+}
+
+.timer-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 7vw, 64px);
+  font-weight: 500;
+  line-height: 1.1;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--dark-gold);
+}
+
+.timer-label {
+  margin-top: 8px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--dark-gold);
+}
+
+/* ---------------------------
+   CITATION
+---------------------------- */
+.quote-section {
+  background: var(--bg);
+  text-align: center;
+  padding: 120px 8%;
+  overflow: hidden;
+}
+
+.quote-section::before {
+  content: "“";
+  position: absolute;
+  top: 10px; left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 300px;
+  line-height: 1;
+  color: rgba(184,149,95,.22);
+  pointer-events: none;
+}
+
+.quote {
+  position: relative;
+  max-width: 850px;
+  margin: auto;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(27px, 5vw, 44px);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--brown);
+}
+
+.quote-section .eyebrow { color: var(--gold); }
+
+/* ---------------------------
+   NOTRE HISTOIRE
+---------------------------- */
+.story {
+  background: var(--bg);
+  text-align: center;
+}
+
+.story-content { max-width: 760px; margin: auto; }
+
+/* ---------------------------
+   GALERIE
+---------------------------- */
+.gallery {
+  background: var(--bg);
+  text-align: center;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 34px;
+  max-width: 900px;
+  margin: 55px auto 0;
+}
+
+.photo {
+  position: relative;
+  cursor: zoom-in;
+  padding: 10px;
+  border: 1px solid var(--gold-light);
+  border-radius: 999px 999px 12px 12px;
+  background: rgba(255,255,255,.5);
+}
+
+.photo:nth-child(even) { margin-top: 45px; }
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 999px 999px 6px 6px;
+  filter: saturate(.88) sepia(.06);
+  transition: transform 1.2s var(--ease), filter 1s ease;
+}
+
+.photo { overflow: hidden; }
+.photo:hover img { transform: scale(1.05); filter: saturate(1.05); }
+
+.photo:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+
+/* lightbox */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(30,22,14,.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  opacity: 0;
+  visibility: hidden;
+  cursor: zoom-out;
+  transition: .5s ease;
+}
+
+#lightbox.open { opacity: 1; visibility: visible; }
+
+#lightbox img {
+  max-height: 88vh;
+  max-width: min(92vw, 900px);
+  border: 1px solid var(--gold-light);
+  padding: 8px;
+  background: rgba(255,255,255,.06);
+  transform: scale(.94);
+  transition: transform .6s var(--ease);
+}
+
+#lightbox.open img { transform: scale(1); }
+
+/* ---------------------------
+   YENDOÛ
+---------------------------- */
+.yendou { background: var(--ivory); text-align: center; }
+
+.yendou-card {
+  max-width: 700px;
+  margin: 40px auto 0;
+  padding: 55px 28px;
+}
+
+/* ---------------------------
+   LIEU
+---------------------------- */
+.location {
+  background: var(--bg);
+  text-align: center;
+}
+
+.location-card {
+  max-width: 700px;
+  margin: 40px auto 0;
+  padding: 55px 28px;
+}
+
+.pin {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 20px;
+}
+
+/* ---------------------------
+   CONTACTS
+---------------------------- */
+.contacts { background: var(--ivory); text-align: center; }
+
+.contact-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 45px;
+}
+
+.contact-card {
+  min-width: 260px;
+  padding: 38px 28px;
+  transition: transform .6s var(--ease), box-shadow .6s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -30px rgba(85,72,58,.55);
+}
+
+.contact-card a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--dark-gold);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+.contact-card a:hover { color: var(--gold); }
+
+/* ---------------------------
+   REMERCIEMENTS
+---------------------------- */
+.thanks {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(228,205,159,.45), transparent 60%),
+    linear-gradient(180deg, var(--sand), var(--beige));
+  text-align: center;
+  padding: 125px 7%;
+}
+
+.thanks .script { font-size: clamp(70px, 12vw, 110px); }
+
+/* ---------------------------
+   FOOTER
+---------------------------- */
+footer {
+  background: var(--espresso);
+  color: var(--beige);
+  text-align: center;
+  padding: 65px 20px;
+}
+
+footer .script { font-size: 56px; }
+
+footer p.small {
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 12px;
+  color: var(--gold-light);
+}
+
+/* ---------------------------
+   BOUTON MUSIQUE
+---------------------------- */
+#musicToggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1200;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: rgba(252,249,243,.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--dark-gold);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-shadow: 0 10px 25px -10px rgba(0,0,0,.4);
+  transition: .4s var(--ease);
+}
+
+#musicToggle.show { display: flex; }
+#musicToggle:hover { transform: scale(1.1); background: var(--gold); color: #fff; }
+
+#musicToggle .bar {
+  width: 3px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+#musicToggle.playing .bar { animation: eq 1s ease-in-out infinite; }
+#musicToggle.playing .bar:nth-child(2) { animation-delay: .2s; }
+#musicToggle.playing .bar:nth-child(3) { animation-delay: .4s; }
+
+@keyframes eq {
+  0%, 100% { height: 6px; }
+  50%      { height: 20px; }
+}
+
+/* ---------------------------
+   APPARITION AU DEFILEMENT
+---------------------------- */
+.reveal, .reveal-left, .reveal-right {
+  opacity: 0;
+  transition: opacity 1.3s var(--ease), transform 1.3s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+
+.reveal       { transform: translateY(45px); }
+.reveal-left  { transform: translateX(-50px); }
+.reveal-right { transform: translateX(50px); }
+
+.reveal.visible,
+.reveal-left.visible,
+.reveal-right.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------
+   COEURS
+---------------------------- */
+.heart {
+  position: fixed;
+  top: -30px;
+  z-index: 2000;
+  pointer-events: none;
+  animation: fall linear forwards, sway ease-in-out infinite alternate;
+}
+
+@keyframes fall {
+  to { top: 110vh; opacity: 0; }
+}
+
+@keyframes sway {
+  from { margin-left: -25px; transform: rotate(-20deg); }
+  to   { margin-left: 25px;  transform: rotate(20deg); }
+}
+
+/* ---------------------------
+   RESPONSIVE
+---------------------------- */
+@media (max-width: 650px) {
+  section { padding: 80px 7%; }
+
+  .cover-frame { inset: 14px; }
+
+  .hero-frame { padding: 55px 15px; outline-offset: 7px; }
+  .hero-top, .hero-date .day, .hero-date .place { letter-spacing: 3px; font-size: 9px; }
+  .hero-subtitle { font-size: 22px; }
+
+  .gallery-grid { gap: 14px; }
+  .photo { padding: 6px; }
+  .photo:nth-child(even) { margin-top: 28px; }
+
+  .section-text { font-size: 20px; }
+
+  .timer { gap: 12px; }
+  .timer-item { min-width: 76px; padding: 22px 6px 18px; border-radius: 45px 45px 8px 8px; }
+  .timer-label { letter-spacing: 2px; font-size: 8px; }
+
+  .cover-small { letter-spacing: 4px; }
+  .contact-card { min-width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body class="locked">
+
+<div id="progress"></div>
+
+<!-- COUVERTURE -->
+<div id="cover">
+  <img class="cover-image" src="img/Nikkah.jpg" alt="Affiche du mariage">
+  <div class="cover-overlay"></div>
+  <div class="cover-frame"></div>
+
+  <div class="cover-content">
+    <p class="cover-small">Une invitation précieuse</p>
+    <h1 class="cover-names">Aicha <span>&</span> Omar</h1>
+    <p class="cover-instruction">Découvrez notre invitation</p>
+    <button class="open-button" id="openButton" aria-label="Ouvrir l'invitation">✧</button>
+    <p class="cover-hint">Touchez pour ouvrir</p>
+  </div>
+</div>
+
+<!-- MUSIQUE -->
+<audio id="music" src="musique/Jahman X-press - ÉTERNELLE (Clip officiel).mp4" loop preload="auto"></audio>
+<button id="musicToggle" aria-label="Activer ou couper la musique">
+  <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+</button>
+
+<main>
+
+<!-- ACCUEIL -->
+<section class="hero">
+  <div class="hero-frame reveal">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+
+    <p class="hero-top">Ensemble avec nos familles</p>
+
+    <h2 class="hero-names">Aicha</h2>
+    <p class="hero-and">&</p>
+    <h2 class="hero-names">Omar</h2>
+
+    <div class="divider">✦</div>
+
+    <p class="hero-subtitle">Vous invitent à célébrer leur mariage</p>
+
+    <div class="hero-date">
+      <p class="day">Samedi</p>
+      <p class="full">19 Décembre 2026</p>
+      <p class="place">Rufisque</p>
+    </div>
+
+    <p class="scroll-hint">Défilez pour découvrir <span class="arrow">⌄</span></p>
+  </div>
+</section>
+
+<!-- INVITATION -->
+<section class="invitation">
+  <div class="invitation-content reveal">
+    <p class="eyebrow">Avec joie et gratitude</p>
+    <h2 class="section-title">Une journée, une promesse, une vie</h2>
+    <div class="divider">✦</div>
+
+    <p class="section-text">
+      C'est avec une immense joie que nous vous invitons
+      à partager avec nous l'un des plus beaux jours de notre vie.
+      Votre présence rendra cet instant encore plus précieux.
+    </p>
+  </div>
+</section>
+
+<!-- COMPTE A REBOURS -->
+<section class="countdown">
+  <div class="section-inner reveal">
+    <p class="eyebrow">Le grand jour approche</p>
+    <h2 class="section-title">Date à retenir</h2>
+    <p class="section-text">Chaque instant nous rapproche de ce merveilleux jour.</p>
+
+    <div class="timer">
+      <div class="timer-item">
+        <div class="timer-number" id="days">00</div>
+        <div class="timer-label">Jours</div>
+      </div>
+      <div class="timer-item">
+        <div class="timer-number" id="hours">00</div>
+        <div class="timer-label">Heures</div>
+      </div>
+      <div class="timer-item">
+        <div class="timer-number" id="minutes">00</div>
+        <div class="timer-label">Minutes</div>
+      </div>
+      <div class="timer-item">
+        <div class="timer-number" id="seconds">00</div>
+        <div class="timer-label">Secondes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CITATION -->
+<section class="quote-section">
+  <div class="reveal">
+    <p class="quote">
+      « Lorsque deux cœurs se rencontrent par la volonté d'Allah,
+      leur union devient une destinée. »
+    </p>
+    <div class="divider">✦</div>
+    <p class="eyebrow">Deux cœurs, une destinée</p>
+  </div>
+</section>
+
+<!-- HISTOIRE -->
+<section class="story">
+  <div class="story-content reveal">
+    <p class="eyebrow">Un chapitre de notre vie</p>
+    <h2 class="section-title">Notre histoire</h2>
+    <p class="script script-md">Deux cœurs, une destinée</p>
+    <div class="divider">✦</div>
+
+    <p class="section-text">
+      Une rencontre, un regard, un sourire...
+      Puis des instants partagés, des rires, de la patience
+      et des prières.
+      Aujourd'hui, nous avons la joie de célébrer cette union
+      entourés de nos familles et de ceux qui nous sont chers.
+    </p>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="gallery">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="eyebrow">Nos plus beaux souvenirs</p>
+      <h2 class="section-title">Instants précieux</h2>
+      <p class="section-text">Quelques images d'une histoire qui continue de s'écrire.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <figure class="photo reveal" tabindex="0" role="button" aria-label="Agrandir la photo 1" style="--d:.0s">
+        <img src="img/P1.jpg" alt="Souvenir du couple" loading="lazy">
+      </figure>
+      <figure class="photo reveal" tabindex="0" role="button" aria-label="Agrandir la photo 2" style="--d:.2s">
+        <img src="img/P2.jpg" alt="Souvenir du couple" loading="lazy">
+      </figure>
+      <figure class="photo reveal" tabindex="0" role="button" aria-label="Agrandir la photo 3" style="--d:.0s">
+        <img src="img/P3.jpg" alt="Souvenir du couple" loading="lazy">
+      </figure>
+      <figure class="photo reveal" tabindex="0" role="button" aria-label="Agrandir la photo 4" style="--d:.2s">
+        <img src="img/P4.jpg" alt="Souvenir du couple" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- YENDOÛ -->
+<section class="yendou">
+  <div class="section-inner reveal">
+    <p class="eyebrow">Un moment de partage</p>
+    <h2 class="section-title">Takk Diakka</h2>
+
+    <div class="yendou-card ornate">
+      <p class="script script-md">Célébrons ensemble</p>
+      <p class="section-text">
+        Nous serions heureux de vous retrouver pour partager
+        ce moment de joie et de convivialité.
+      </p>
+      <div class="divider">✦</div>
+      <p class="eyebrow" style="margin-bottom:0">Samedi 19 Décembre 2026 à Rufisque</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIEU -->
+<section class="location">
+  <div class="section-inner reveal">
+    <p class="eyebrow">Nous vous attendons</p>
+    <h2 class="section-title">A Rufisque</h2>
+
+    <div class="location-card ornate">
+      <div class="pin">✦</div>
+      <p class="script script-md">Rufisque</p>
+      <p class="section-text">
+        Nous avons hâte de vous accueillir pour célébrer
+        ensemble cette belle occasion.
+      </p>
+
+      <a class="btn btn-solid"
+         href="https://www.google.com/maps/search/?api=1&query=Rufisque+Senegal"
+         target="_blank" rel="noopener">
+        Voir l'itinéraire
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="contacts">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="eyebrow">Nous sommes à votre écoute</p>
+      <h2 class="section-title">Personnes à contacter</h2>
+    </div>
+
+    <div class="contact-list">
+      <div class="contact-card ornate reveal-left">
+        <p class="script script-sm">Famille du marié</p>
+        <a href="tel:+221XXXXXXXXX">☎ +221 786363827</a>
+      </div>
+
+      <div class="contact-card ornate reveal-right">
+        <p class="script script-sm">Famille de la mariée</p>
+        <a href="tel:+221XXXXXXXXX">☎ +221 788268350</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REMERCIEMENTS -->
+<section class="thanks">
+  <div class="reveal">
+    <p class="eyebrow">Avec toute notre affection</p>
+    <h2 class="script">Merci</h2>
+    <div class="divider">✦</div>
+
+    <p class="section-text">
+      Votre présence sera le plus beau des cadeaux.
+      Merci de partager avec nous ce moment inoubliable.
+    </p>
+
+    <button class="btn btn-outline share-button" id="shareButton">
+      Partager l'invitation
+    </button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="script">Aicha & Omar</p>
+  <div class="divider">✦</div>
+  <p class="small">AVEC TOUT NOTRE AMOUR ♡</p>
+  <p class="small">16 Décembre 2026</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" aria-hidden="true"><img src="" alt=""></div>
+
+<script>
+/* ---------------------------
+   OUVERTURE DE L'INVITATION
+---------------------------- */
+const cover = document.getElementById("cover");
+const openButton = document.getElementById("openButton");
+const music = document.getElementById("music");
+const musicToggle = document.getElementById("musicToggle");
+
+openButton.addEventListener("click", async () => {
+  cover.classList.add("hidden");
+  document.body.classList.remove("locked");
+  window.scrollTo(0, 0);
+
+  musicToggle.classList.add("show");
+  try {
+    await music.play();
+    musicToggle.classList.add("playing");
+  } catch (error) {
+    console.log("Lecture audio indisponible :", error);
+  }
+
+  createHearts(34);
+  revealElements();
+});
+
+/* ---------------------------
+   BOUTON MUSIQUE
+---------------------------- */
+musicToggle.addEventListener("click", async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicToggle.classList.add("playing");
+    } catch (e) { /* ignoré */ }
+  } else {
+    music.pause();
+    musicToggle.classList.remove("playing");
+  }
+});
+
+/* ---------------------------
+   ANIMATION DES COEURS
+---------------------------- */
+function createHearts(amount) {
+  const colors = ["#c98f8a", "#d9bd88", "#b64b58", "#e4cd9f"];
+
+  for (let i = 0; i < amount; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = Math.random() > 0.5 ? "♥" : "♡";
+
+    const fall = 5 + Math.random() * 5;
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (12 + Math.random() * 18) + "px";
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+    heart.style.animationDuration = fall + "s, " + (2 + Math.random() * 2) + "s";
+    heart.style.animationDelay = (Math.random() * 2) + "s, 0s";
+    heart.style.opacity = Math.random() * .6 + .35;
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 11000);
+  }
+}
+
+/* ---------------------------
+   APPARITION AU DEFILEMENT
+---------------------------- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+function revealElements() {
+  document.querySelectorAll(".reveal, .reveal-left, .reveal-right")
+    .forEach(element => revealObserver.observe(element));
+}
+
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".reveal, .reveal-left, .reveal-right")
+    .forEach(el => el.classList.add("visible"));
+}
+
+/* ---------------------------
+   BARRE DE PROGRESSION
+---------------------------- */
+const progress = document.getElementById("progress");
+
+window.addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+}, { passive: true });
+
+/* ---------------------------
+   COMPTE A REBOURS
+---------------------------- */
+// Date du mariage : 19 Décembre 2026 à 17h, heure de Dakar (UTC+0)
+const weddingDate = new Date("2026-12-19T17:00:00+00:00").getTime();
+
+function updateCountdown() {
+  const difference = weddingDate - Date.now();
+  const set = (id, value) =>
+    document.getElementById(id).textContent = String(value).padStart(2, "0");
+
+  if (difference <= 0) {
+    ["days", "hours", "minutes", "seconds"].forEach(id => set(id, 0));
+    return;
+  }
+
+  set("days",    Math.floor(difference / 86400000));
+  set("hours",   Math.floor((difference / 3600000) % 24));
+  set("minutes", Math.floor((difference / 60000) % 60));
+  set("seconds", Math.floor((difference / 1000) % 60));
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ---------------------------
+   GALERIE : AGRANDISSEMENT
+---------------------------- */
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = lightbox.querySelector("img");
+
+function openLightbox(src, alt) {
+  lightboxImg.src = src;
+  lightboxImg.alt = alt || "";
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+}
+
+document.querySelectorAll(".photo").forEach(photo => {
+  const img = photo.querySelector("img");
+  photo.addEventListener("click", () => openLightbox(img.src, img.alt));
+  photo.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openLightbox(img.src, img.alt);
+    }
+  });
+});
+
+lightbox.addEventListener("click", closeLightbox);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+/* ---------------------------
+   PARTAGE DE L'INVITATION
+---------------------------- */
+document.getElementById("shareButton").addEventListener("click", async () => {
+  const shareData = {
+    title: "Aicha & Omar - Notre mariage",
+    text: "Découvrez notre invitation de mariage.",
+    url: window.location.href
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(shareData.url);
+      alert("Lien de l'invitation copié !");
+    } else {
+      alert("Copiez le lien depuis la barre d'adresse de votre navigateur.");
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      alert("Le partage n'a pas pu être effectué.");
+    }
+  }
+});
+</script>
+
+</body>
+</html>
